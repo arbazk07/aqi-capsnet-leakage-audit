@@ -1,0 +1,9 @@
+model,aqi_included,imputation_scope,accuracy_mean,accuracy_sd,macro_f1_mean,macro_f1_sd
+CapsuleNet,True,global_before_split,92.998,0.797,79.912,0.791
+XGBoost,True,global_before_split,99.638,0.067,99.206,0.147
+CapsuleNet,True,fit_on_train_only,93.074,0.390,80.056,0.219
+XGBoost,True,fit_on_train_only,99.647,0.112,99.224,0.233
+CapsuleNet,False,global_before_split,78.578,0.222,74.975,0.103
+XGBoost,False,global_before_split,80.514,0.689,77.984,0.825
+CapsuleNet,False,fit_on_train_only,78.788,0.416,75.151,0.387
+XGBoost,False,fit_on_train_only,80.443,0.628,77.607,0.696

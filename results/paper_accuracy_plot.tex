@@ -1,0 +1,4 @@
+\begin{tikzpicture}\begin{axis}[width=0.88\textwidth,height=5.4cm,ybar,bar width=8pt,symbolic x coords={A,B,C,D},xtick=data,ylabel={Accuracy (\%)},xlabel={Condition},ymin=0,legend style={at={(0.5,-0.28)},anchor=north,legend columns=2},error bars/y dir=both,error bars/y explicit]
+\addplot+[error bars/.cd,y dir=both,y explicit] coordinates {(A,92.998) +- (0,0.797) (B,93.074) +- (0,0.390) (C,78.578) +- (0,0.222) (D,78.788) +- (0,0.416)};\addlegendentry{CapsuleNet}
+\addplot+[error bars/.cd,y dir=both,y explicit] coordinates {(A,99.638) +- (0,0.067) (B,99.647) +- (0,0.112) (C,80.514) +- (0,0.689) (D,80.443) +- (0,0.628)};\addlegendentry{XGBoost}
+\end{axis}\end{tikzpicture}

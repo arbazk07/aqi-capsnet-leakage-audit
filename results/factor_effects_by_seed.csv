@@ -1,0 +1,91 @@
+model,metric,factor,stratum,seed,delta_pp
+CapsuleNet,accuracy,AQI inclusion,global_before_split,42,13.360160965794776
+CapsuleNet,accuracy,AQI inclusion,global_before_split,43,15.144198524480231
+CapsuleNet,accuracy,AQI inclusion,global_before_split,44,14.755197853789412
+CapsuleNet,accuracy,AQI inclusion,fit_on_train_only,42,13.494299128101943
+CapsuleNet,accuracy,AQI inclusion,fit_on_train_only,43,14.70154258886653
+CapsuleNet,accuracy,AQI inclusion,fit_on_train_only,44,14.661301140174388
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=False,42,-0.41582830315225294
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=False,43,-0.1877934272300621
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=False,44,-0.02682763246143338
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=True,42,-0.5499664654594199
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=True,43,0.25486250838363844
+CapsuleNet,accuracy,Global minus train-only imputation,AQI included=True,44,0.06706908115359056
+CapsuleNet,accuracy,Interaction: AQI-by-imputation,difference of differences,42,-0.1341381623071669
+CapsuleNet,accuracy,Interaction: AQI-by-imputation,difference of differences,43,0.44265593561370054
+CapsuleNet,accuracy,Interaction: AQI-by-imputation,difference of differences,44,0.09389671361502394
+CapsuleNet,f1_weighted,AQI inclusion,global_before_split,42,11.30342218376363
+CapsuleNet,f1_weighted,AQI inclusion,global_before_split,43,12.841824014902159
+CapsuleNet,f1_weighted,AQI inclusion,global_before_split,44,12.542340103592565
+CapsuleNet,f1_weighted,AQI inclusion,fit_on_train_only,42,11.38393153903337
+CapsuleNet,f1_weighted,AQI inclusion,fit_on_train_only,43,12.443092183232608
+CapsuleNet,f1_weighted,AQI inclusion,fit_on_train_only,44,12.485732023261107
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=False,42,-0.45546624446205897
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=False,43,-0.15081451407448299
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=False,44,0.00654854191718357
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=True,42,-0.535975599731799
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=True,43,0.24791731759506774
+CapsuleNet,f1_weighted,Global minus train-only imputation,AQI included=True,44,0.06315662224864127
+CapsuleNet,f1_weighted,Interaction: AQI-by-imputation,difference of differences,42,-0.08050935526974001
+CapsuleNet,f1_weighted,Interaction: AQI-by-imputation,difference of differences,43,0.39873183166955073
+CapsuleNet,f1_weighted,Interaction: AQI-by-imputation,difference of differences,44,0.0566080803314577
+CapsuleNet,f1_macro,AQI inclusion,global_before_split,42,4.093927387942841
+CapsuleNet,f1_macro,AQI inclusion,global_before_split,43,5.5479087552957225
+CapsuleNet,f1_macro,AQI inclusion,global_before_split,44,5.168504062117094
+CapsuleNet,f1_macro,AQI inclusion,fit_on_train_only,42,4.40457998327912
+CapsuleNet,f1_macro,AQI inclusion,fit_on_train_only,43,5.215402129865026
+CapsuleNet,f1_macro,AQI inclusion,fit_on_train_only,44,5.094870769005809
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=False,42,-0.5962724134866448
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=False,43,-0.008898871754183801
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=False,44,0.07672761966105668
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=True,42,-0.9069250088229239
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=True,43,0.3236077536765123
+CapsuleNet,f1_macro,Global minus train-only imputation,AQI included=True,44,0.1503609127723422
+CapsuleNet,f1_macro,Interaction: AQI-by-imputation,difference of differences,42,-0.3106525953362791
+CapsuleNet,f1_macro,Interaction: AQI-by-imputation,difference of differences,43,0.3325066254306961
+CapsuleNet,f1_macro,Interaction: AQI-by-imputation,difference of differences,44,0.07363329311128552
+XGBoost,accuracy,AQI inclusion,global_before_split,42,18.645204560697522
+XGBoost,accuracy,AQI inclusion,global_before_split,43,18.806170355466122
+XGBoost,accuracy,AQI inclusion,global_before_split,44,19.9195171026157
+XGBoost,accuracy,AQI inclusion,fit_on_train_only,42,18.524480214621065
+XGBoost,accuracy,AQI inclusion,fit_on_train_only,43,19.141515761234075
+XGBoost,accuracy,AQI inclusion,fit_on_train_only,44,19.94634473507712
+XGBoost,accuracy,Global minus train-only imputation,AQI included=False,42,-0.06706908115359056
+XGBoost,accuracy,Global minus train-only imputation,AQI included=False,43,0.321931589537229
+XGBoost,accuracy,Global minus train-only imputation,AQI included=False,44,-0.04024144869215718
+XGBoost,accuracy,Global minus train-only imputation,AQI included=True,42,0.05365526492286676
+XGBoost,accuracy,Global minus train-only imputation,AQI included=True,43,-0.013413816230723796
+XGBoost,accuracy,Global minus train-only imputation,AQI included=True,44,-0.06706908115357635
+XGBoost,accuracy,Interaction: AQI-by-imputation,difference of differences,42,0.12072434607645732
+XGBoost,accuracy,Interaction: AQI-by-imputation,difference of differences,43,-0.3353454057679528
+XGBoost,accuracy,Interaction: AQI-by-imputation,difference of differences,44,-0.02682763246141917
+XGBoost,f1_weighted,AQI inclusion,global_before_split,42,18.7522489840012
+XGBoost,f1_weighted,AQI inclusion,global_before_split,43,18.888151850738055
+XGBoost,f1_weighted,AQI inclusion,global_before_split,44,20.030131203589463
+XGBoost,f1_weighted,AQI inclusion,fit_on_train_only,42,18.632592051625835
+XGBoost,f1_weighted,AQI inclusion,fit_on_train_only,43,19.26226544957038
+XGBoost,f1_weighted,AQI inclusion,fit_on_train_only,44,20.078764217590575
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=False,42,-0.06558702999124932
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=False,43,0.36061738086284834
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=False,44,-0.018771502394486106
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=True,42,0.05406990238411424
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=True,43,-0.01349621796947531
+XGBoost,f1_weighted,Global minus train-only imputation,AQI included=True,44,-0.06740451639559808
+XGBoost,f1_weighted,Interaction: AQI-by-imputation,difference of differences,42,0.11965693237536357
+XGBoost,f1_weighted,Interaction: AQI-by-imputation,difference of differences,43,-0.37411359883232365
+XGBoost,f1_weighted,Interaction: AQI-by-imputation,difference of differences,44,-0.048633014001111974
+XGBoost,f1_macro,AQI inclusion,global_before_split,42,20.513133479171074
+XGBoost,f1_macro,AQI inclusion,global_before_split,43,20.9968589935997
+XGBoost,f1_macro,AQI inclusion,global_before_split,44,22.154534251345382
+XGBoost,f1_macro,AQI inclusion,fit_on_train_only,42,20.85754499494479
+XGBoost,f1_macro,AQI inclusion,fit_on_train_only,43,21.468838094945937
+XGBoost,f1_macro,AQI inclusion,fit_on_train_only,44,22.52540341036645
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=False,42,0.45357760438193395
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=False,43,0.4502665121176648
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=False,44,0.2279474990449728
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=True,42,0.10916608860821952
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=True,43,-0.021712589228570778
+XGBoost,f1_macro,Global minus train-only imputation,AQI included=True,44,-0.1429216599760963
+XGBoost,f1_macro,Interaction: AQI-by-imputation,difference of differences,42,-0.3444115157737144
+XGBoost,f1_macro,Interaction: AQI-by-imputation,difference of differences,43,-0.47197910134623555
+XGBoost,f1_macro,Interaction: AQI-by-imputation,difference of differences,44,-0.3708691590210691

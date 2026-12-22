@@ -1,0 +1,23 @@
+\begin{table*}[t]\centering\caption{Paired factor contrasts across matched seeds (percentage points; mean $\pm$ sample SD).}\label{tab:effects}\small\begin{tabular}{lllr}\toprule
+Model & Metric & Contrast & Mean $\pm$ SD \\ \midrule
+CapsuleNet & Accuracy & AQI inclusion (global KNN) & 14.42 $\pm$ 0.94 \\
+CapsuleNet & Accuracy & AQI inclusion (train-only KNN) & 14.29 $\pm$ 0.69 \\
+CapsuleNet & Accuracy & Global minus train-only imputation (AQI included=False) & -0.21 $\pm$ 0.20 \\
+CapsuleNet & Accuracy & Global minus train-only imputation (AQI included=True) & -0.08 $\pm$ 0.42 \\
+CapsuleNet & Accuracy & Interaction: AQI-by-imputation (difference of differences) & 0.13 $\pm$ 0.29 \\
+CapsuleNet & Macro-F1 & AQI inclusion (global KNN) & 4.94 $\pm$ 0.75 \\
+CapsuleNet & Macro-F1 & AQI inclusion (train-only KNN) & 4.90 $\pm$ 0.44 \\
+CapsuleNet & Macro-F1 & Global minus train-only imputation (AQI included=False) & -0.18 $\pm$ 0.37 \\
+CapsuleNet & Macro-F1 & Global minus train-only imputation (AQI included=True) & -0.14 $\pm$ 0.67 \\
+CapsuleNet & Macro-F1 & Interaction: AQI-by-imputation (difference of differences) & 0.03 $\pm$ 0.32 \\
+XGBoost & Accuracy & AQI inclusion (global KNN) & 19.12 $\pm$ 0.69 \\
+XGBoost & Accuracy & AQI inclusion (train-only KNN) & 19.20 $\pm$ 0.71 \\
+XGBoost & Accuracy & Global minus train-only imputation (AQI included=False) & 0.07 $\pm$ 0.22 \\
+XGBoost & Accuracy & Global minus train-only imputation (AQI included=True) & -0.01 $\pm$ 0.06 \\
+XGBoost & Accuracy & Interaction: AQI-by-imputation (difference of differences) & -0.08 $\pm$ 0.23 \\
+XGBoost & Macro-F1 & AQI inclusion (global KNN) & 21.22 $\pm$ 0.84 \\
+XGBoost & Macro-F1 & AQI inclusion (train-only KNN) & 21.62 $\pm$ 0.84 \\
+XGBoost & Macro-F1 & Global minus train-only imputation (AQI included=False) & 0.38 $\pm$ 0.13 \\
+XGBoost & Macro-F1 & Global minus train-only imputation (AQI included=True) & -0.02 $\pm$ 0.13 \\
+XGBoost & Macro-F1 & Interaction: AQI-by-imputation (difference of differences) & -0.40 $\pm$ 0.07 \\
+\bottomrule\end{tabular}\end{table*}
