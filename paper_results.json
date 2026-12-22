@@ -1,0 +1,39 @@
+{
+  "_note": "Exact values transcribed from Tables 5-7 in Karamti et al., Complex & Intelligent Systems 11:488 (2025). Values are percentages as printed. Image CapsuleNet accuracy is 97.71 in Table 5 and the results discussion, while the abstract states 98.22; Table 5 is used here.",
+  "tabular_knn": {
+    "_source_table": 7,
+    "CapsuleNet": {"accuracy": 99.98, "precision": 99.86, "recall": 99.35, "f1": 99.61},
+    "CNN": {"accuracy": 97.94, "precision": 97.76, "recall": 96.68, "f1": 96.87},
+    "SVM": {"accuracy": 96.78, "precision": 94.84, "recall": 94.56, "f1": 94.73},
+    "LR": {"accuracy": 86.86, "precision": 88.45, "recall": 90.78, "f1": 89.45},
+    "DT": {"accuracy": 87.56, "precision": 89.95, "recall": 91.58, "f1": 90.38},
+    "RF": {"accuracy": 90.48, "precision": 91.38, "recall": 92.33, "f1": 91.74},
+    "SGD": {"accuracy": 93.68, "precision": 91.19, "recall": 92.84, "f1": 91.56},
+    "ETC": {"accuracy": 93.74, "precision": 92.57, "recall": 93.36, "f1": 92.69},
+    "XGB": {"accuracy": 94.85, "precision": 92.48, "recall": 91.41, "f1": 91.88}
+  },
+  "tabular_drop": {
+    "_source_table": 6,
+    "CapsuleNet": {"accuracy": 90.84, "precision": 92.74, "recall": 90.54, "f1": 91.87},
+    "CNN": {"accuracy": 87.85, "precision": 89.54, "recall": 86.47, "f1": 87.89},
+    "SVM": {"accuracy": 88.63, "precision": 84.53, "recall": 84.54, "f1": 84.53},
+    "LR": {"accuracy": 74.85, "precision": 78.66, "recall": 80.54, "f1": 79.25},
+    "DT": {"accuracy": 78.52, "precision": 79.62, "recall": 81.64, "f1": 80.87},
+    "RF": {"accuracy": 82.77, "precision": 81.46, "recall": 82.67, "f1": 81.33},
+    "SGD": {"accuracy": 83.85, "precision": 81.83, "recall": 82.98, "f1": 81.76},
+    "ETC": {"accuracy": 83.98, "precision": 82.63, "recall": 83.63, "f1": 82.63},
+    "XGB": {"accuracy": 84.25, "precision": 82.69, "recall": 81.64, "f1": 81.28}
+  },
+  "image": {
+    "_source_table": 5,
+    "CapsuleNet": {"accuracy": 97.71, "precision": 98.28, "recall": 97.95, "f1": 98.23},
+    "CNN": {"accuracy": 94.34, "precision": 92.73, "recall": 93.54, "f1": 93.00},
+    "XGB": {"accuracy": 90.08, "precision": 91.85, "recall": 90.12, "f1": 91.67},
+    "LR": {"accuracy": 82.76, "precision": 84.27, "recall": 86.48, "f1": 85.15},
+    "DT": {"accuracy": 85.69, "precision": 86.34, "recall": 86.19, "f1": 86.29},
+    "RF": {"accuracy": 86.94, "precision": 87.88, "recall": 87.17, "f1": 87.71},
+    "SGD": {"accuracy": 86.24, "precision": 84.37, "recall": 84.78, "f1": 84.51},
+    "ETC": {"accuracy": 89.68, "precision": 90.64, "recall": 91.44, "f1": 91.08},
+    "SVM": {"accuracy": 86.52, "precision": 88.94, "recall": 86.31, "f1": 87.45}
+  }
+}
