@@ -1,0 +1,235 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[nocompress]{cite}
+\makeatletter
+\def\abstract{\normalfont
+    \if@twocolumn
+      \@IEEEabskeysecsize\bfseries\textit{\abstractname}:\relax
+    \else
+      \bgroup\par\addvspace{0.5\baselineskip}\centering\vspace{-1.78ex}\@IEEEabskeysecsize\textbf{\abstractname}\par\addvspace{0.5\baselineskip}\egroup\quotation\@IEEEabskeysecsize
+    \fi\@IEEEgobbleleadPARNLSP}
+\def\IEEEkeywords{\normalfont
+    \if@twocolumn
+      \@IEEEabskeysecsize\bfseries\textit{\IEEEkeywordsname}:\relax
+    \else
+      \bgroup\par\addvspace{0.5\baselineskip}\centering\@IEEEabskeysecsize\textbf{\IEEEkeywordsname}\par\addvspace{0.5\baselineskip}\egroup\quotation\@IEEEabskeysecsize
+    \fi\@IEEEgobbleleadPARNLSP}
+\makeatother
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\title{When AQI Predicts Its Own Category: A Controlled Leakage Audit of CapsuleNet Air-Quality Classification}
+\author{\IEEEauthorblockN{Muhammad Arbaz Khan and Muhammad Izen Ali}
+\IEEEauthorblockA{Department of Artificial Intelligence\\
+National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan\\
+Email: marbazkhaan07@gmail.com}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Predicting categorical air-quality levels (\texttt{AQI\_Bucket}) from ambient sensor readings becomes trivial whenever the numeric \texttt{AQI} score stays inside the feature matrix. Because official buckets partition the continuous AQI scale directly, retaining numeric AQI turns pollutant inference into a range-lookup shortcut. Prior CapsuleNet work on Indian air-quality monitoring reports near-perfect tabular classification without running an ablation that removes AQI or isolates pre-split K-nearest-neighbor (KNN) imputation from training-only imputation. Using a matched $2\times 2$ factorial design across three fixed stratified 70/30 seeds ($24{,}850$ labeled rows, 24 total fits), we cross AQI retention against global versus training-only KNN imputation for both CapsuleNet and XGBoost. With AQI retained and global KNN active, CapsuleNet averages $93.00\%$ accuracy; withholding AQI under training-only KNN drops CapsuleNet to $78.79\%$ (and XGBoost from $99.64\%$ to $80.44\%$). Paired AQI removal accounts for $14.42$ accuracy points on CapsuleNet and $19.12$ points on XGBoost, whereas refitting KNN strictly on training rows shifts CapsuleNet by $-0.21$ points without AQI. Feature-to-target proxy leakage dwarfs transductive covariate imputation in this benchmark.
+\end{abstract}
+\begin{IEEEkeywords}
+air quality classification, CapsuleNet, target leakage, KNN imputation, factorial audit, XGBoost
+\end{IEEEkeywords}
+
+\section{Introduction}
+Urban air-quality networks condense multi-pollutant sensor vectors into discrete public-health advisories. Automating that classification directly from raw chemical measurements has motivated neural and tree-based benchmarks, including a recent multimodal CapsuleNet study reporting $99.98\%$ tabular accuracy on Indian monitoring stations \cite{karamti2025}.
+
+Headline accuracy means little when test-time inputs smuggle in the answer. Nobody needs a neural network for range lookup. Within the India city-day table, \texttt{AQI\_Bucket} slices the numeric \texttt{AQI} index into six severity bands \cite{cpcb2014}. Leaving numeric \texttt{AQI} alongside twelve pollutant columns hands any classifier a direct deterministic proxy for the label. If \texttt{AQI} has already been computed upstream, a five-line threshold rule recovers its bracket deterministically; if a field station must classify severity from raw gas sensors before computing an official index, \texttt{AQI} will not exist at inference time.
+
+A second methodological question sits right beside feature selection. Diagrams in the base CapsuleNet study place five-neighbor KNN imputation ahead of the train/test split \cite{karamti2025}. Fitting an imputer across the entire table exposes training rows to held-out covariate neighbors, a transductive shortcut flagged repeatedly in machine-learning validity literature \cite{kaufman2012,kapoor2023,sasse2025}.
+
+Early single-split checks showed CapsuleNet falling from $92.86\%$ under the paper's feature set to $78.93\%$ once we stripped \texttt{AQI} and restricted KNN fitting to training rows. Changing two pipeline stages simultaneously left blame ambiguous. Did accuracy drop by fourteen points because \texttt{AQI} vanished, or because held-out neighbors disappeared from KNN?
+
+We answer that question with a paired $2\times 2$ audit over identical row splits. Specifically, we formalize separate main-effect and interaction estimators for feature availability versus imputer scope, execute all 24 matched CapsuleNet and XGBoost fits across three seeds, and release reproducible scripts and raw per-seed metrics focused strictly on the tabular branch.
+
+\section{Related Work}
+\subsection{Capsule networks on air-quality tables}
+Karamti et al.\ pair image-based haze classification with a 1D-convolutional CapsuleNet trained on daily Indian station records \cite{karamti2025}. Under five-neighbor KNN imputation, their tabular CapsuleNet reports $99.98\%$ accuracy ($90.84\%$ when incomplete rows are dropped instead). Their published feature inventory lists both \texttt{AQI} and \texttt{AQI\_Bucket}, and no pollutant-only ablation is tabulated. We keep their dataset, six-class target, CapsuleNet topology, neighbor count ($k=5$), stratified 70/30 ratio, and XGBoost baseline while isolating the two suspected shortcuts.
+
+\subsection{Target proxies and preprocessing leakage}
+Kaufman et al.\ define leakage as training or inferring with signals unavailable at deployment time \cite{kaufman2012}. Kapoor and Narayanan document how subtle pipeline leaks inflate benchmark claims across scientific domains \cite{kapoor2023}, while Sasse et al.\ separate feature-to-target proxies from test-to-train preprocessing leaks such as global scaling or global imputation \cite{sasse2025}.
+
+Other studies on Rohan Rao's Indian air-quality corpus frame different tasks altogether. Gupta et al.\ predict continuous \texttt{AQI} via regression across four cities after applying SMOTE \cite{gupta2023}. Predicting numeric \texttt{AQI} from raw gases tests genuine pollutant modeling; feeding precomputed \texttt{AQI} into a bucket classifier tests threshold recovery.
+
+\subsection{Scope of our audit}
+Rather than proposing a modified capsule routing rule or a new missing-data estimator, we isolate two experimental factors omitted from the base paper's tables. Every contrast runs on paired train/test indices so random split variance cannot masquerade as a preprocessing effect.
+
+\section{Problem Formulation}
+Official Indian CPCB rules map numeric \texttt{AQI} intervals onto six named categories \cite{cpcb2014}. Embedding \texttt{AQI} among predictors embeds target thresholds directly inside $X$. Meanwhile, pre-split KNN imputation lets test covariates shape training imputations.
+
+Three questions drive our factorial design:
+\begin{itemize}
+\item \textbf{RQ1:} How many accuracy and F1 points does retaining numeric \texttt{AQI} add compared against pollutants, calendar fields, and city alone?
+\item \textbf{RQ2:} Does global pre-split KNN imputation inflate held-out scores relative to fitting KNN strictly on training rows?
+\item \textbf{RQ3:} Do feature retention and imputer scope interact across seeds?
+\end{itemize}
+
+For seed $s\in\{42,43,44\}$, let $S_s=(T_s,V_s)$ denote a fixed stratified 70/30 split. Let $a\in\{0,1\}$ mark \texttt{AQI} exclusion or inclusion, and let $i\in\{G,T\}$ mark global pre-split versus training-only KNN fitting. Writing $M_{m,s,a,i}$ for model $m$'s held-out score, the paired \texttt{AQI} main effect within imputation stratum $i$ is
+\begin{equation}
+\Delta^{(i)}_{A,m}=\frac{1}{3}\sum_s (M_{m,s,1,i}-M_{m,s,0,i}),
+\end{equation}
+while the paired imputation-scope contrast within feature stratum $a$ is
+\begin{equation}
+\Delta^{(a)}_{I,m}=\frac{1}{3}\sum_s (M_{m,s,a,G}-M_{m,s,a,T}).
+\end{equation}
+Their difference-of-differences interaction follows
+\begin{equation}
+\begin{aligned}
+\Delta_{AI,m}=\frac{1}{3}\sum_s\big[&(M_{m,s,1,G}-M_{m,s,0,G})\\
+&-(M_{m,s,1,T}-M_{m,s,0,T})\big].
+\end{aligned}
+\end{equation}
+All contrasts are reported in percentage points across record-level stratified holdouts.
+
+\section{Methodology}
+\subsection{Matched $2\times 2$ design}
+Crossing \texttt{AQI} presence ($a\in\{1,0\}$) with KNN fit scope ($i\in\{G,T\}$) yields four experimental arms (Table~\ref{tab:design}). Within each seed, identical row indices define $T_s$ and $V_s$ across all four arms and both classifiers.
+
+\begin{table}[t]
+\caption{Factorial evaluation arms}
+\label{tab:design}
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Arm & Numeric \texttt{AQI} column & KNN imputer fit scope \\
+\midrule
+A & Retained & All labeled rows (pre-split) \\
+B & Retained & Training split $T_s$ only \\
+C & Withheld & All labeled rows (pre-split) \\
+D & Withheld & Training split $T_s$ only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature pipeline and imputation}
+Daily station records come from Rohan Rao's public India air-quality archive \cite{rohanrao2020}. Dropping $4{,}681$ unlabeled rows from the $29{,}531$ source records leaves $24{,}850$ labeled city-day observations. Calendar dates decompose into numeric year and month; twelve chemical predictors cover PM\textsubscript{2.5}, PM\textsubscript{10}, NO, NO\textsubscript{2}, NO\textsubscript{x}, NH\textsubscript{3}, CO, SO\textsubscript{2}, O\textsubscript{3}, benzene, toluene, and xylene. Numeric \texttt{AQI} joins the feature matrix only in arms A and B. Following the baseline codebase, \texttt{City} uses integer \texttt{LabelEncoder} codes fitted across labeled records prior to unscaled five-neighbor \texttt{KNNImputer}, while \texttt{StandardScaler} fits strictly on training rows $T_s$ via scikit-learn \cite{pedregosa2011}.
+
+Global arms (A and C) fit \texttt{KNNImputer(n\_neighbors=5)} across all $24{,}850$ feature vectors before indexing $T_s$ and $V_s$. Training-only arms (B and D) split indices first, fit the imputer exclusively on $X_{T_s}$, and transform $X_{T_s}$ and $X_{V_s}$ using those learned training neighbors.
+
+\subsection{Model architectures}
+Our tabular CapsuleNet stacks two 1D convolutional layers (64 filters, followed by eight 8-dimensional primary-capsule channels), squash nonlinearities, and six 16-dimensional class capsules updated over three dynamic-routing iterations \cite{sabour2017}. Optimization runs Adam ($\text{lr}=10^{-3}$, batch size 64, up to 50 epochs) with a $10\%$ validation carve-out and early-stopping patience of 8 epochs. As a tree-ensemble benchmark \cite{chen2016xgboost}, XGBoost trains 200 histogram-binned trees of maximum depth 6 at learning rate $0.1$ seeded identically to the split. No hyperparameter tuning touches held-out splits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/workflow.png}
+\caption{Matched $2\times 2$ factorial audit pipeline sharing stratified 70/30 row indices per seed.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Experimental Setup}
+\subsection{Class distribution and metrics}
+Class counts across the $24{,}850$ labeled rows skew heavily toward \emph{Moderate} and \emph{Satisfactory} air days (Table~\ref{tab:classes}). Because severe and good air days each represent roughly $5.4\%$ of observations, we track macro-F1 alongside accuracy and weighted F1 on every arm.
+
+\begin{table}[t]
+\caption{Labeled \texttt{AQI\_Bucket} distribution}
+\label{tab:classes}
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Category & Labeled rows \\
+\midrule
+Good & 1,341 \\
+Satisfactory & 8,224 \\
+Moderate & 8,829 \\
+Poor & 2,781 \\
+Very Poor & 2,337 \\
+Severe & 1,338 \\
+\midrule
+Total & 24,850 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Runtime environment}
+All 24 primary model fits ran inside an isolated Kaggle CPU worker (no CUDA devices attached) in $4{,}034$~seconds end-to-end ($3{,}623$~seconds inside model fitting). Pinned package versions were Python 3.13.18, TensorFlow 2.21.0, scikit-learn 1.6.1, XGBoost 3.4.1, pandas 2.3.3, NumPy 2.1.3, and Matplotlib 3.10.0 across seeds 42, 43, and 44.
+
+\section{Results}
+\subsection{Performance across the four arms}
+Removing numeric \texttt{AQI} collapses near-perfect classification down to realistic multi-pollutant accuracy (Table~\ref{tab:results}). When \texttt{AQI} stays in the table, CapsuleNet reaches $93.00\%$ accuracy under global KNN and $93.07\%$ under training-only KNN, while XGBoost hits $99.64\%$ and $99.65\%$ by learning exact axis-aligned splits on the precomputed index. Once \texttt{AQI} is withheld, CapsuleNet drops to $78.58\%$ (global KNN) and $78.79\%$ (training-only KNN), and XGBoost settles at $80.51\%$ and $80.44\%$.
+
+\input{../results/paper_results_table.tex}
+
+\subsection{Paired main effects and interaction}
+Matched-seed contrasts in Table~\ref{tab:effects} separate the two suspected leaks cleanly. Proxy inclusion dominates. Adding numeric \texttt{AQI} boosts CapsuleNet accuracy by $+14.42$ points (global KNN) and $+14.29$ points (training-only KNN), while lifting XGBoost accuracy by $+19.12$ and $+19.20$ points and XGBoost macro-F1 by $+21.22$ and $+21.62$ points.
+
+Imputation scope barely registers. Refitting KNN globally before splitting versus solely on training rows shifts CapsuleNet by $-0.21$ and $-0.08$ accuracy points, and XGBoost by $+0.07$ and $-0.01$ points. Interaction terms stay near noise ($+0.13$ points for CapsuleNet, $-0.08$ for XGBoost). Covariate-only neighbor peeking did not drive the inflated scores.
+
+\input{../results/paper_factor_effects_table.tex}
+
+\subsection{Determinism and repeat verification}
+A separate repeat run on an independent CPU worker re-executed all 24 cells in $3{,}428$~seconds. XGBoost predictions matched bit-for-bit across every cell, while stochastic CapsuleNet fits varied by just $0.093$ mean absolute accuracy points (maximum $0.349$ points). Every table here reports the unmodified first run.
+
+\begin{figure*}[t]
+\centering
+\input{../results/paper_accuracy_plot.tex}
+\caption{Held-out test accuracy across the four factorial arms (mean $\pm$ SD over seeds 42, 43, and 44). A: AQI retained / global KNN; B: AQI retained / train-only KNN; C: AQI withheld / global KNN; D: AQI withheld / train-only KNN.}
+\label{fig:accuracy}
+\end{figure*}
+
+\subsection{Comparison against base-paper tables}
+Table~\ref{tab:papercomp} places our measurements beside Tables~6 and~7 of Karamti et al.\ \cite{karamti2025}. Under Arm~A (closest to their Table~7 KNN pipeline), our XGBoost run reaches $99.64\%$ versus their $94.85\%$, whereas our CapsuleNet averages $93.00\%$ versus their reported $99.98\%$. Under pollutant-only Arm~D, both classifiers cluster around $79\%$--$80\%$ accuracy rather than $>90\%$.
+
+\begin{table*}[t]
+\caption{Published base-paper metrics \cite{karamti2025} alongside our three-seed measurements (percent, weighted averaging).}
+\label{tab:papercomp}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lp{1.25in}rrrrrrrr}
+\toprule
+Model & Reference table / audit arm & Paper Acc. & Our Acc. & Paper Prec. & Our Prec. & Paper Rec. & Our Rec. & Paper F1 & Our F1 \\
+\midrule
+CapsuleNet & Table 7 KNN / Arm A & 99.98 & 93.00 $\pm$ 0.80 & 99.86 & 88.52 $\pm$ 0.58 & 99.35 & 93.00 $\pm$ 0.80 & 99.61 & 90.54 $\pm$ 0.75 \\
+XGBoost & Table 7 KNN / Arm A & 94.85 & 99.64 $\pm$ 0.07 & 92.48 & 99.64 $\pm$ 0.07 & 91.41 & 99.64 $\pm$ 0.07 & 91.88 & 99.64 $\pm$ 0.07 \\
+CapsuleNet & Table 6 drop / Arm D (AQI-free) & 90.84 & 78.79 $\pm$ 0.42 & 92.74 & 78.78 $\pm$ 0.39 & 90.54 & 78.79 $\pm$ 0.42 & 91.87 & 78.51 $\pm$ 0.41 \\
+XGBoost & Table 6 drop / Arm D (AQI-free) & 84.25 & 80.44 $\pm$ 0.63 & 82.69 & 80.30 $\pm$ 0.65 & 81.64 & 80.44 $\pm$ 0.63 & 81.28 & 80.32 $\pm$ 0.64 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Class-level error patterns}
+Seed-42 CapsuleNet confusion matrices (Figure~\ref{fig:confusions}) show sharp diagonal concentration whenever numeric \texttt{AQI} is supplied (panels a, b) versus broad off-diagonal spillover between adjacent pollution tiers once \texttt{AQI} is removed (panels c, d). Global and training-only KNN panels look nearly indistinguishable within each row.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth,trim=0 0 0 30pt,clip]{../results/aqi_included__imputer_global_before_split_CapsuleNet_confusion.png}\\(a) Arm A: AQI retained, global KNN\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth,trim=0 0 0 30pt,clip]{../results/aqi_included__imputer_fit_on_train_only_CapsuleNet_confusion.png}\\(b) Arm B: AQI retained, train-only KNN\end{minipage}\\[3pt]
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth,trim=0 0 0 30pt,clip]{../results/aqi_excluded__imputer_global_before_split_CapsuleNet_confusion.png}\\(c) Arm C: AQI withheld, global KNN\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth,trim=0 0 0 30pt,clip]{../results/aqi_excluded__imputer_fit_on_train_only_CapsuleNet_confusion.png}\\(d) Arm D: AQI withheld, train-only KNN\end{minipage}
+\caption{Seed-42 CapsuleNet test confusion matrices across all four factorial arms.}
+\label{fig:confusions}
+\end{figure*}
+
+\section{Discussion and Limitations}
+Target-proxy inclusion dominates every contrast. Handing a classifier the precomputed \texttt{AQI} scalar adds $14$ to $19$ accuracy points because decision trees and neural layers simply recover CPCB threshold cutoffs. By contrast, fitting five-neighbor KNN across all rows before splitting altered test accuracy by at most $0.21$ points. Transductive imputation remains poor hygiene for production pipelines, yet blaming it without testing feature definitions would have missed the real 19-point shortcut entirely.
+
+Note also that gradient-boosted trees outperformed the 1D CapsuleNet in both feature regimes ($99.64\%$ vs.\ $93.00\%$ with \texttt{AQI}; $80.44\%$ vs.\ $78.79\%$ without \texttt{AQI}), matching broader tabular deep-learning benchmarks where axis-aligned splits excel on heterogeneous sensor columns.
+
+Four scope constraints apply:
+\begin{enumerate}
+\item Stratified record-level splits place consecutive days from the same city in both train and test sets; chronological or leave-city-out splits would impose a stricter generalization bar.
+\item Integer \texttt{LabelEncoder} city codes were fitted across labeled rows prior to unscaled Euclidean KNN distances, preserving baseline code behavior rather than one-hot encoding inside each fold.
+\item Three random seeds suffice to expose a 14--19 point main effect with tight standard deviations ($\leq 0.80\%$), though sub-percent imputation differences warrant wider resampling across additional datasets.
+\item Only the tabular sensor branch was audited; camera-based haze classification from the base paper was not re-evaluated.
+\end{enumerate}
+
+\section{Conclusion}
+Auditing air-quality classification with a paired $2\times 2$ factorial experiment separated a massive target-proxy shortcut from a negligible preprocessing leak. Withholding numeric \texttt{AQI} dropped XGBoost accuracy from $99.64\%$ to $80.44\%$ and CapsuleNet accuracy from $93.00\%$ to $78.79\%$, whereas restricting KNN imputation to training splits shifted accuracy by less than a quarter of a percentage point. Future air-quality benchmarks should report pollutant-only holdouts explicitly and evaluate temporal and cross-city splits.
+
+\section*{Data and Code Availability}
+Rohan Rao's India air-quality dataset is publicly hosted on Kaggle \cite{rohanrao2020}. Complete factorial audit scripts, pinned dependencies, raw 24-run CSV outputs, paired contrast tables, and confusion matrices are available at \url{https://github.com/arbazk07/aqi-capsnet-leakage-audit}.
+
+\section*{Authors and Acknowledgements}
+Muhammad Arbaz Khan and Muhammad Izen Ali jointly designed the factorial leakage audit, executed the experiments, and authored this manuscript at FAST-NUCES, Islamabad. No external funding was received.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
